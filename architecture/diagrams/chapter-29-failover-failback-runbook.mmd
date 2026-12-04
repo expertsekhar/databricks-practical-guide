@@ -1,0 +1,20 @@
+flowchart TD
+  Start["Regional disruption detected"] --> Declare["Declare DR event and assign incident roles"]
+  Declare --> Fence["Fence primary writes and prevent split-brain"]
+  Fence --> Replication{"Data and metadata recoverable?"}
+  Replication -- "No" --> Restore["Restore from protected backup or source replay"]
+  Replication -- "Yes" --> Promote["Promote secondary region"]
+  Restore --> Promote
+  Promote --> Enable["Enable Tier 0 and Tier 1 workloads"]
+  Enable --> Smoke["Run technical smoke tests"]
+  Smoke --> Reconcile["Reconcile critical business data"]
+  Reconcile --> Signoff{"Business owner approves?"}
+  Signoff -- "No" --> Diagnose["Investigate gaps; keep controlled recovery state"]
+  Diagnose --> Smoke
+  Signoff -- "Yes" --> Switch["Switch ingestion, BI and application consumers"]
+  Switch --> Operate["Operate from secondary; monitor stability"]
+  Operate --> PrimaryReady["Repair and validate original primary"]
+  PrimaryReady --> Sync["Re-establish replication and verify convergence"]
+  Sync --> Change["Approved failback window; fence secondary"]
+  Change --> Return["Promote original primary and switch consumers"]
+  Return --> Verify["Validate service and resume normal replication"]
