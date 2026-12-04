@@ -1,0 +1,28 @@
+flowchart TB
+    subgraph Governance
+        G1[Policies and standards]
+        G2[Ownership and accountability]
+        G3[Risk and compliance evidence]
+    end
+    subgraph Data
+        D1[Classification and catalog]
+        D2[Identity and least privilege]
+        D3[Masking and row filters]
+        D4[Lineage and retention]
+    end
+    subgraph AI
+        A1[Use-case and model inventory]
+        A2[Evaluation and safety tests]
+        A3[Human oversight]
+        A4[Model and agent monitoring]
+    end
+    subgraph Assurance
+        S1[Audit and telemetry]
+        S2[Incident response]
+        S3[Control testing and reporting]
+    end
+    Governance --> Data
+    Governance --> AI
+    Data --> AI
+    Data --> Assurance
+    AI --> Assurance
