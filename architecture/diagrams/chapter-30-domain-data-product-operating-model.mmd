@@ -1,0 +1,39 @@
+flowchart LR
+  subgraph Domain["Domain data-product teams"]
+    Commerce["Commerce products"]
+    Customer["Customer products"]
+    Supply["Supply-chain products"]
+    Finance["Finance products"]
+  end
+
+  subgraph Platform["Shared data platform"]
+    Ingest["Paved-road ingestion"]
+    Lake["Governed lakehouse"]
+    Catalog["Unity Catalog and contracts"]
+    Orchestrate["Jobs and pipelines"]
+    Observe["Quality and observability"]
+  end
+
+  subgraph Consumers["Consumer experiences"]
+    BI["BI and analytics"]
+    ML["ML and forecasting"]
+    RAG["RAG and AI agents"]
+    Apps["Operational applications"]
+    Partners["External data consumers"]
+  end
+
+  Commerce --> Ingest
+  Customer --> Ingest
+  Supply --> Ingest
+  Finance --> Ingest
+  Ingest --> Lake
+  Lake --> Catalog
+  Catalog --> Orchestrate
+  Orchestrate --> Observe
+  Catalog --> BI
+  Catalog --> ML
+  Catalog --> RAG
+  Catalog --> Apps
+  Catalog --> Partners
+  Observe -. "quality feedback" .-> Domain
+  Partners -. "contract and access feedback" .-> Catalog
