@@ -1,0 +1,10 @@
+flowchart LR
+    A[SQL or DataFrame Query] --> B[Catalyst Analysis]
+    B --> C[Logical Optimisation]
+    C --> D[Physical Planning]
+    D --> E[Adaptive Query Execution]
+    E --> F[Photon where supported]
+    F --> G[Distributed Tasks]
+    G --> H[Shuffle and Exchange]
+    H --> I[Result and Runtime Metrics]
+    I --> J[Query Profile and Spark UI]
