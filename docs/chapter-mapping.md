@@ -14,6 +14,7 @@ The final manuscript table of contents should be copied here before chapter-leve
 | Chapter 06 — Medallion Architecture and Lakehouse Engineering | `notebooks/chapter-06/` | Three notebooks, exercises, and two diagrams committed |
 | Chapter 07 — Incremental Data Processing and Change Data Capture | `notebooks/chapter-07/` | Three notebooks, exercises, and two diagrams committed |
 | Chapter 08 — Databricks Workspaces, Unity Catalog and Data Governance | `notebooks/chapter-08/` | Three notebooks, exercises, and two diagrams committed |\n| Chapter 09 — Databricks Workflows, Jobs and Orchestration | `notebooks/chapter-09/` | Three notebooks, exercises, and two diagrams committed |\n| Chapter 10 — Databricks Structured Streaming and Real-Time Data Processing | `notebooks/chapter-10/` | Three notebooks, exercises, and two diagrams committed |\n| Chapter 11 — Databricks Auto Loader and Advanced Data Ingestion | `notebooks/chapter-11/` | Three notebooks, exercises, and two diagrams committed |\n| Chapter 12 — Lakeflow Declarative Pipelines | `notebooks/chapter-12/` | Three notebooks, exercises, and two diagrams committed |
+| Chapter 13 — Performance Tuning and Optimisation | `notebooks/chapter-13/` | Three notebooks, exercises, and two diagrams committed |
 | Remaining chapters | `notebooks/chapter-NN/` | Align to approved table of contents |
 
 ## Chapter package checklist
