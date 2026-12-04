@@ -1,0 +1,51 @@
+flowchart TB
+  subgraph Industries["Industry business domains"]
+    Retail["Retail and e-commerce"]
+    Mfg["Manufacturing"]
+    Bank["Banking and financial services"]
+    Health["Healthcare"]
+    Energy["Energy and utilities"]
+    Logistics["Supply chain and logistics"]
+  end
+
+  subgraph Data["Shared lakehouse foundation"]
+    Sources["ERP, CRM, transactions, APIs, files, events and IoT"]
+    Ingest["Batch, CDC, Auto Loader and streaming"]
+    Medallion["Bronze → Silver → Gold data products"]
+    Governance["Unity Catalog, quality, lineage, privacy and audit"]
+  end
+
+  subgraph Intelligence["Analytics and AI"]
+    BI["SQL and BI analytics"]
+    ML["Forecasting, classification and anomaly detection"]
+    GenAI["RAG, assistants and governed agents"]
+    Vision["Computer vision and sensor analytics"]
+  end
+
+  subgraph Outcomes["Business outcomes"]
+    Decisions["Human-reviewed decisions"]
+    Operations["Operational workflows and applications"]
+    Sharing["Partner data products"]
+    Value["Measured value and continuous improvement"]
+  end
+
+  Retail --> Sources
+  Mfg --> Sources
+  Bank --> Sources
+  Health --> Sources
+  Energy --> Sources
+  Logistics --> Sources
+  Sources --> Ingest --> Medallion
+  Governance --- Medallion
+  Medallion --> BI
+  Medallion --> ML
+  Medallion --> GenAI
+  Medallion --> Vision
+  BI --> Decisions
+  ML --> Decisions
+  GenAI --> Operations
+  Vision --> Operations
+  Decisions --> Value
+  Operations --> Value
+  Medallion --> Sharing
+  Sharing --> Value
