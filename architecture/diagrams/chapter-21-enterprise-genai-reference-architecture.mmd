@@ -1,0 +1,17 @@
+flowchart LR
+    U[Employee or business user] --> APP[GenAI application]
+    APP --> ID[Identity and authorization]
+    ID --> ORCH[Application orchestration]
+    ORCH --> CTX[Approved context and retrieval]
+    CTX --> PROMPT[Versioned prompt and output contract]
+    PROMPT --> GW[Governed model access]
+    GW --> FM[Foundation model or custom endpoint]
+    FM --> VAL[Response validation and safety checks]
+    VAL --> APP
+    APP --> OBS[Traces, metrics and feedback]
+    OBS --> EVAL[Evaluation and release gates]
+    UC[Unity Catalog governance] -.-> CTX
+    UC -.-> FM
+    POL[Policies, secrets and risk controls] -.-> ID
+    POL -.-> GW
+    POL -.-> OBS
