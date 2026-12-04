@@ -1,0 +1,16 @@
+flowchart TD
+    U[User request] --> I[Identity and request validation]
+    I --> O[Agent orchestrator]
+    O --> P[LLM planning and response]
+    P --> D{Tool required?}
+    D -- No --> V[Output validation]
+    D -- Yes --> A[Tool allow-list and schema validation]
+    A --> Z[Authorization and policy enforcement]
+    Z --> T[Governed tool execution]
+    T --> R[Tool result and audit event]
+    R --> O
+    V --> H{Consequential action?}
+    H -- Yes --> M[Human approval workflow]
+    H -- No --> X[Return response]
+    M --> X
+    X --> E[Trace and evaluation]
