@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant C as Client application
+    participant G as Authenticated endpoint
+    participant V as Input validator
+    participant M as Model runtime
+    participant O as Observability
+    C->>G: HTTPS request with correlation ID
+    G->>G: Authenticate and authorize caller
+    G->>V: Validate schema and feature ranges
+    V-->>G: Validated feature payload
+    G->>M: Execute model version
+    M-->>G: Prediction result
+    G->>O: Record latency, version and status
+    G-->>C: Structured prediction response
+    Note over C,G: Client enforces deadline and bounded retry policy
