@@ -1,0 +1,13 @@
+flowchart LR
+    C["Customer Data"] --> J["Join on customer_id"]
+    O["Order Data"] --> J
+    J --> A["Customer-level aggregation"]
+    A --> W["Window partition by region"]
+    W --> R["Ranked customer metrics"]
+
+    classDef input fill:#e8f1fb,stroke:#3973ac,color:#17324d
+    classDef process fill:#eaf5ec,stroke:#438a55,color:#183b22
+    classDef output fill:#f5f0e6,stroke:#9a7b3f,color:#493719
+    class C,O input
+    class J,A,W process
+    class R output
