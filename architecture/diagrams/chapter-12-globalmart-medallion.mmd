@@ -1,0 +1,29 @@
+flowchart LR
+    subgraph Sources
+        POS[POS Order Files]
+        WEB[E-commerce Order Files]
+        CRM[Customer Files]
+    end
+    subgraph Bronze
+        A[Auto Loader]
+        B[Raw Order Events]
+        C[Raw Customer Records]
+    end
+    subgraph Silver
+        D[Schema Standardisation]
+        E[Quality Expectations]
+        F[Deduplication and Quarantine]
+        G[Conformed Orders and Customers]
+    end
+    subgraph Gold
+        H[Daily Store Sales]
+        I[Customer Purchase Metrics]
+    end
+    POS --> A
+    WEB --> A
+    A --> B
+    CRM --> C
+    B --> D --> E --> F --> G
+    C --> D
+    G --> H
+    G --> I
