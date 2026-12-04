@@ -63,6 +63,10 @@ Databricks workspaces and cloud resources can incur charges. Use a development w
 
 The chapter-to-repository mapping is maintained in [docs/chapter-mapping.md](docs/chapter-mapping.md). Notebook and lab names will follow the final book table of contents; this mapping is intended to keep code and manuscript versions aligned.
 
+## Automated quality checks
+
+The repository runs GitHub Actions checks for chapter structure, Python tests, Markdown links and Mermaid diagram rendering. See the [continuous integration guide](docs/continuous-integration.md). A passing CI run does not replace execution in a Databricks workspace.
+
 ## Repository quality and publication readiness
 
 See the [repository quality review](docs/repository-quality-review.md) for the verified chapter inventory, documentation correction and remaining release-readiness gates. Notebook source files are committed learning assets; live Databricks execution and environment-specific validation remain required before publication.
