@@ -1,0 +1,15 @@
+flowchart TD
+    A[AI use-case proposal] --> B[Business purpose and owner]
+    B --> C[Risk and impact assessment]
+    C --> D[Data and privacy review]
+    D --> E[Security and architecture review]
+    E --> F[Model and agent evaluation]
+    F --> G{Approval gates passed?}
+    G -- No --> H[Remediate or reject]
+    G -- Yes --> I[Controlled deployment]
+    I --> J[Monitoring and audit]
+    J --> K[Periodic reassessment]
+    K --> C
+    J --> L[Incident response]
+    L --> M[Contain, investigate and remediate]
+    M --> K
