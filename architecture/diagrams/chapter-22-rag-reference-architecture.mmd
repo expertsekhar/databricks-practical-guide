@@ -1,0 +1,14 @@
+flowchart TD
+    SRC[Enterprise documents and knowledge sources] --> ING[Ingestion and parsing]
+    ING --> CH[Chunking and metadata enrichment]
+    CH --> DELTA[Governed Delta knowledge table]
+    DELTA --> IDX[Databricks AI Search index]
+    USER[Employee question] --> AUTH[Identity and document authorization]
+    AUTH --> RET[Semantic or hybrid retrieval]
+    IDX --> RET
+    RET --> RANK[Filtering and reranking]
+    RANK --> CTX[Grounded context with source IDs]
+    CTX --> LLM[Approved model endpoint]
+    LLM --> VAL[Answer and citation validation]
+    VAL --> RESP[Answer with source references]
+    VAL --> OBS[Evaluation, traces and monitoring]
