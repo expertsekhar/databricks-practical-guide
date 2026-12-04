@@ -8,7 +8,7 @@ The final manuscript table of contents should be copied here before chapter-leve
 |---|---|---|
 | Chapter 01 — Databricks Foundations | `notebooks/chapter-01/` | Initial notebook, README, exercise, and diagram committed |
 | Chapter 02 — Apache Spark Architecture and Fundamentals | `notebooks/chapter-02/` | Two notebooks, exercises, and two diagrams committed |
-| Chapter 03 | `notebooks/chapter-03/` | Scaffold pending |
+| Chapter 03 — PySpark Programming in Depth | `notebooks/chapter-03/` | Three notebooks, exercises, and two diagrams committed |
 | Remaining chapters | `notebooks/chapter-NN/` | Align to approved table of contents |
 
 ## Chapter package checklist
