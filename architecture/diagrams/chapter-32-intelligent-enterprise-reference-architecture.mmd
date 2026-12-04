@@ -1,0 +1,48 @@
+flowchart TB
+  subgraph Sources["Enterprise source ecosystem"]
+    ERP["ERP and finance"]
+    CRM["CRM and commerce"]
+    Apps["SaaS and business applications"]
+    Events["IoT, events and operational systems"]
+    Partners["Partners and external data"]
+  end
+
+  subgraph Foundation["Governed data foundation"]
+    Ingest["Batch, CDC, APIs and streaming"]
+    Bronze["Bronze: immutable source-aligned data"]
+    Silver["Silver: validated and conformed data"]
+    Gold["Gold: domain data products and metrics"]
+    Catalog["Unity Catalog: access, lineage, discovery and audit"]
+  end
+
+  subgraph Intelligence["Enterprise intelligence"]
+    BI["SQL, BI and decision analytics"]
+    ML["ML and forecasting"]
+    RAG["RAG and knowledge assistants"]
+    Agents["Governed agents and workflow orchestration"]
+  end
+
+  subgraph Experience["Business experiences"]
+    People["Employees and decision makers"]
+    Systems["Operational applications and APIs"]
+    Ecosystem["Approved data and AI ecosystem sharing"]
+  end
+
+  ERP --> Ingest
+  CRM --> Ingest
+  Apps --> Ingest
+  Events --> Ingest
+  Partners --> Ingest
+  Ingest --> Bronze --> Silver --> Gold
+  Catalog -. controls .-> Bronze
+  Catalog -. controls .-> Silver
+  Catalog -. controls .-> Gold
+  Gold --> BI
+  Gold --> ML
+  Gold --> RAG
+  Gold --> Agents
+  BI --> People
+  ML --> People
+  RAG --> People
+  Agents --> Systems
+  Gold --> Ecosystem
