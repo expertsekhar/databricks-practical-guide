@@ -1,0 +1,14 @@
+flowchart LR
+    A[Operational sources] --> B[Bronze and Silver Delta]
+    B --> C[Feature transformations]
+    C --> D[Feature quality checks]
+    D --> E[Unity Catalog feature tables]
+    E --> F[Offline training and batch scoring]
+    E --> G[Online synchronization]
+    G --> H[Online feature serving]
+    H --> I[Real-time model endpoint]
+    F --> J[MLflow model lifecycle]
+    J --> I
+    K[Lineage and access governance] -.-> E
+    L[Freshness and drift monitoring] -.-> C
+    L -.-> G
