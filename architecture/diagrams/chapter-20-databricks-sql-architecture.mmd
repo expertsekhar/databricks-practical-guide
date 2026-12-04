@@ -1,0 +1,9 @@
+flowchart LR
+    S[Curated Delta Gold tables] --> U[Unity Catalog governance]
+    U --> W[Databricks SQL warehouse]
+    W --> D[SQL dashboards and queries]
+    W --> B[BI tools and applications]
+    I[Users and service principals] --> W
+    I --> U
+    W --> M[Query profiles and monitoring]
+    M --> C[Cost and performance optimisation]
