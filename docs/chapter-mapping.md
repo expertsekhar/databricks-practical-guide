@@ -30,6 +30,7 @@ This file tracks alignment between the approved manuscript, notebooks, labs, exe
 | Chapter 24 — Multi-Agent Systems and Agentic Workflow Orchestration | notebooks/chapter-24/ | Three notebooks, exercises and two diagrams committed |
 | Chapter 25 — Databricks Model Serving and Real-Time AI Inference | notebooks/chapter-25/ | Three notebooks, exercises and two diagrams committed |
 | Chapter 26 — Production Engineering, CI/CD and Declarative Automation Bundles | notebooks/chapter-26/ | Three notebooks, exercises and two diagrams committed |
+| Chapter 27 — Databricks FinOps, Cost Optimisation and Capacity Management | notebooks/chapter-27/ | Three notebooks, exercises and two diagrams committed |
 
 ## Chapter package checklist
 
