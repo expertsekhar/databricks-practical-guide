@@ -1,0 +1,14 @@
+flowchart TD
+  Detect["Alert or business report"] --> Ack["Acknowledge and assign incident roles"]
+  Ack --> Scope["Scope impact: data products, consumers, time window"]
+  Scope --> Evidence["Preserve evidence and correlate run IDs, events and logs"]
+  Evidence --> Diagnose{"Root cause sufficiently understood?"}
+  Diagnose -- "No" --> Investigate["Inspect source, permissions, pipeline events, Spark stages and recent changes"]
+  Investigate --> Evidence
+  Diagnose -- "Yes" --> Mitigate["Apply reversible mitigation; protect downstream consumers"]
+  Mitigate --> Recover["Recover with controlled, idempotent replay or rollback"]
+  Recover --> Validate["Validate freshness, quality, reconciliation and consumer experience"]
+  Validate --> Resolved{"Business owner confirms recovery?"}
+  Resolved -- "No" --> Investigate
+  Resolved -- "Yes" --> Review["Blameless postmortem and corrective actions"]
+  Review --> Improve["Update tests, alerts, runbooks and SLOs"]
