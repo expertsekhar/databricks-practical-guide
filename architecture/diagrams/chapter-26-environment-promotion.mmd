@@ -1,0 +1,26 @@
+flowchart LR
+    subgraph Source["Source control"]
+        A[Reviewed commit]
+        B[Automated tests]
+        A --> B
+    end
+    subgraph Dev["Development workspace"]
+        C[Dev bundle target]
+        D[Developer validation]
+        C --> D
+    end
+    subgraph Stage["Staging workspace"]
+        E[Staging bundle target]
+        F[Integration and smoke tests]
+        E --> F
+    end
+    subgraph Prod["Production workspace"]
+        G[Approval gate]
+        H[Prod bundle target]
+        I[Operational monitoring]
+        G --> H --> I
+    end
+    B --> C
+    D --> E
+    F --> G
+    I --> J[Release evidence and audit trail]
