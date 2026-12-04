@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant S as Source events
+    participant F as Feature pipeline
+    participant D as Offline Delta features
+    participant T as Training process
+    participant M as Model registry
+    participant O as Online serving
+    participant P as Prediction request
+
+    S->>F: Orders and customer events
+    F->>D: Compute keyed, timestamped features
+    D->>T: Point-in-time feature lookup
+    T->>M: Log model and feature metadata
+    D->>O: Synchronize supported online features
+    M->>P: Load approved model version
+    P->>O: Lookup features by entity key
+    O-->>P: Feature values and freshness metadata
+    P->>P: Apply model and return prediction
