@@ -1,30 +1,33 @@
 # Chapter-to-Code Mapping
 
-This file is the source of truth for aligning the manuscript, notebooks, labs, exercises, and solutions.
-
-The final manuscript table of contents should be copied here before chapter-level implementation is considered complete. Until then, chapter directories are intentionally placeholders rather than invented chapter titles.
+This file tracks alignment between the approved manuscript, notebooks, labs, exercises and diagrams. Keep chapter titles aligned with the final manuscript table of contents.
 
 | Book chapter | Repository location | Status |
 |---|---|---|
-| Chapter 01 — Databricks Foundations | `notebooks/chapter-01/` | Initial notebook, README, exercise, and diagram committed |
-| Chapter 02 — Apache Spark Architecture and Fundamentals | `notebooks/chapter-02/` | Two notebooks, exercises, and two diagrams committed |
-| Chapter 03 — PySpark Programming in Depth | `notebooks/chapter-03/` | Three notebooks, exercises, and two diagrams committed |
-| Chapter 04 — Spark SQL and Advanced Query Engineering | `notebooks/chapter-04/` | Two notebooks, exercises, and two diagrams committed |
-| Chapter 05 — Delta Lake Fundamentals | `notebooks/chapter-05/` | Three notebooks, exercises, and two diagrams committed |
-| Chapter 06 — Medallion Architecture and Lakehouse Engineering | `notebooks/chapter-06/` | Three notebooks, exercises, and two diagrams committed |
-| Chapter 07 — Incremental Data Processing and Change Data Capture | `notebooks/chapter-07/` | Three notebooks, exercises, and two diagrams committed |
-| Chapter 08 — Databricks Workspaces, Unity Catalog and Data Governance | `notebooks/chapter-08/` | Three notebooks, exercises, and two diagrams committed |\n| Chapter 09 — Databricks Workflows, Jobs and Orchestration | `notebooks/chapter-09/` | Three notebooks, exercises, and two diagrams committed |\n| Chapter 10 — Databricks Structured Streaming and Real-Time Data Processing | `notebooks/chapter-10/` | Three notebooks, exercises, and two diagrams committed |\n| Chapter 11 — Databricks Auto Loader and Advanced Data Ingestion | `notebooks/chapter-11/` | Three notebooks, exercises, and two diagrams committed |\n| Chapter 12 — Lakeflow Declarative Pipelines | `notebooks/chapter-12/` | Three notebooks, exercises, and two diagrams committed |
-| Chapter 13 — Performance Tuning and Optimisation | `notebooks/chapter-13/` | Three notebooks, exercises, and two diagrams committed |
-| Chapter 14 — Databricks Machine Learning and MLflow | `notebooks/chapter-14/` | Three notebooks, exercises, and two diagrams committed |
-| Remaining chapters | `notebooks/chapter-NN/` | Align to approved table of contents |
+| Chapter 01 — Databricks Foundations | notebooks/chapter-01/ | Initial notebook, README, exercise, generator, test and diagram committed |
+| Chapter 02 — Apache Spark Architecture and Fundamentals | notebooks/chapter-02/ | Two notebooks, exercises and two diagrams committed |
+| Chapter 03 — PySpark Programming in Depth | notebooks/chapter-03/ | Three notebooks, exercises and two diagrams committed |
+| Chapter 04 — Spark SQL and Advanced Query Engineering | notebooks/chapter-04/ | Two notebooks, exercises and two diagrams committed |
+| Chapter 05 — Delta Lake Fundamentals | notebooks/chapter-05/ | Three notebooks, exercises and two diagrams committed |
+| Chapter 06 — Medallion Architecture and Lakehouse Engineering | notebooks/chapter-06/ | Three notebooks, exercises and two diagrams committed |
+| Chapter 07 — Incremental Data Processing and Change Data Capture | notebooks/chapter-07/ | Three notebooks, exercises and two diagrams committed |
+| Chapter 08 — Databricks Workspaces, Unity Catalog and Data Governance | notebooks/chapter-08/ | Three notebooks, exercises and two diagrams committed |
+| Chapter 09 — Databricks Workflows, Jobs and Orchestration | notebooks/chapter-09/ | Three notebooks, exercises and two diagrams committed |
+| Chapter 10 — Databricks Structured Streaming and Real-Time Data Processing | notebooks/chapter-10/ | Three notebooks, exercises and two diagrams committed |
+| Chapter 11 — Databricks Auto Loader and Advanced Data Ingestion | notebooks/chapter-11/ | Three notebooks, exercises and two diagrams committed |
+| Chapter 12 — Lakeflow Declarative Pipelines | notebooks/chapter-12/ | Three notebooks, exercises and two diagrams committed |
+| Chapter 13 — Performance Tuning and Optimisation | notebooks/chapter-13/ | Three notebooks, exercises and two diagrams committed |
+| Chapter 14 — Databricks Machine Learning and MLflow | notebooks/chapter-14/ | Three notebooks, exercises and two diagrams committed |
+| Chapter 15 — Databricks Feature Engineering and Feature Store | notebooks/chapter-15/ | Three notebooks, exercises and two diagrams committed |
 
 ## Chapter package checklist
 
-- [ ] Chapter title and learning objectives match the manuscript.
+- [ ] Chapter title and learning objectives match the final manuscript.
 - [ ] Chapter README lists prerequisites and setup.
-- [ ] Notebook has clear, ordered sections.
+- [ ] Notebooks have clear, ordered sections.
 - [ ] SQL and Python assets are linked from the chapter README.
 - [ ] Expected outputs and validation steps are documented.
-- [ ] Exercise and solution are included where applicable.
+- [ ] Exercise and solution/discussion guidance are included where applicable.
 - [ ] Diagrams use consistent naming and terminology.
 - [ ] Version-sensitive APIs and service assumptions are stated.
+- [ ] Notebook assets are validated in a representative Databricks workspace before publication.
