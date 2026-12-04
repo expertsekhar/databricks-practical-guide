@@ -1,0 +1,23 @@
+# Chapter-to-Code Mapping
+
+This file is the source of truth for aligning the manuscript, notebooks, labs, exercises, and solutions.
+
+The final manuscript table of contents should be copied here before chapter-level implementation is considered complete. Until then, chapter directories are intentionally placeholders rather than invented chapter titles.
+
+| Book chapter | Repository location | Status |
+|---|---|---|
+| Chapter 01 | `notebooks/chapter-01/` | Scaffold pending |
+| Chapter 02 | `notebooks/chapter-02/` | Scaffold pending |
+| Chapter 03 | `notebooks/chapter-03/` | Scaffold pending |
+| Remaining chapters | `notebooks/chapter-NN/` | Align to approved table of contents |
+
+## Chapter package checklist
+
+- [ ] Chapter title and learning objectives match the manuscript.
+- [ ] Chapter README lists prerequisites and setup.
+- [ ] Notebook has clear, ordered sections.
+- [ ] SQL and Python assets are linked from the chapter README.
+- [ ] Expected outputs and validation steps are documented.
+- [ ] Exercise and solution are included where applicable.
+- [ ] Diagrams use consistent naming and terminology.
+- [ ] Version-sensitive APIs and service assumptions are stated.
