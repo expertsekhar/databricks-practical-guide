@@ -1,0 +1,82 @@
+name: Repository Quality Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  repository-structure:
+    name: Repository structure
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate chapter and asset structure
+        run: python scripts/validate_repo_structure.py
+
+  python-quality:
+    name: Python tests and syntax
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile generator and test sources
+        run: python -m compileall -q datasets tests scripts
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+  markdown-links:
+    name: Markdown link validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Check Markdown links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --verbose --no-progress --max-retries 2 --timeout 20 './**/*.md'
+          fail: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  mermaid-diagrams:
+    name: Mermaid diagram validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Render every Mermaid diagram
+        run: |
+          set -euo pipefail
+          count=0
+          while IFS= read -r -d '' diagram; do
+            count=$((count + 1))
+            echo "Validating $diagram"
+            npx --yes @mermaid-js/mermaid-cli@11.4.2 \
+              --input "$diagram" \
+              --output "/tmp/diagram-${count}.svg"
+          done < <(find architecture/diagrams -type f -name '*.mmd' -print0)
+          test "$count" -gt 0
+          echo "Successfully rendered $count Mermaid diagrams."
