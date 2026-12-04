@@ -6,7 +6,7 @@ The final manuscript table of contents should be copied here before chapter-leve
 
 | Book chapter | Repository location | Status |
 |---|---|---|
-| Chapter 01 | `notebooks/chapter-01/` | Scaffold pending |
+| Chapter 01 — Databricks Foundations | `notebooks/chapter-01/` | Initial notebook, README, exercise, and diagram committed |
 | Chapter 02 | `notebooks/chapter-02/` | Scaffold pending |
 | Chapter 03 | `notebooks/chapter-03/` | Scaffold pending |
 | Remaining chapters | `notebooks/chapter-NN/` | Align to approved table of contents |
