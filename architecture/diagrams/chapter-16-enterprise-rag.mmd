@@ -1,0 +1,17 @@
+flowchart LR
+    A[Governed enterprise documents] --> B[Ingestion and classification]
+    B --> C[Chunking and metadata]
+    C --> D[Embedding endpoint]
+    D --> E[Vector Search index]
+    Q[User question] --> R[Identity and authorization]
+    R --> S[Query embedding]
+    S --> E
+    E --> T[Top-k authorized passages]
+    T --> U[Prompt assembly]
+    U --> V[LLM Model Serving endpoint]
+    V --> W[Answer and citations]
+    W --> X[Validation and safety checks]
+    X --> Y[User or human escalation]
+    Z[Evaluation and telemetry] -.-> E
+    Z -.-> V
+    Z -.-> X
