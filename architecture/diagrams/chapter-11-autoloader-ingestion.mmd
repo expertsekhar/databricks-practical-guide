@@ -1,0 +1,13 @@
+flowchart TD
+    A[POS, E-commerce and Supplier Systems] --> B[Cloud Object Storage Landing]
+    B --> C[Auto Loader File Discovery]
+    C --> D[Schema Inference and Parsing]
+    D --> E{Payload Valid?}
+    E -->|Valid| F[Bronze Delta Table]
+    E -->|Unexpected Fields or Types| G[Rescued Data and Quarantine Review]
+    F --> H[Silver Validation and Deduplication]
+    G --> I[Data Owner Investigation]
+    I --> H
+    H --> J[Gold Data Products]
+    C -. tracks progress .-> K[Streaming Checkpoint]
+    D -. persists schema .-> L[Schema Location]
