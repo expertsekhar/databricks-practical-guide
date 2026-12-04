@@ -13,6 +13,7 @@ The final manuscript table of contents should be copied here before chapter-leve
 | Chapter 05 — Delta Lake Fundamentals | `notebooks/chapter-05/` | Three notebooks, exercises, and two diagrams committed |
 | Chapter 06 — Medallion Architecture and Lakehouse Engineering | `notebooks/chapter-06/` | Three notebooks, exercises, and two diagrams committed |
 | Chapter 07 — Incremental Data Processing and Change Data Capture | `notebooks/chapter-07/` | Three notebooks, exercises, and two diagrams committed |
+| Chapter 08 — Databricks Workspaces, Unity Catalog and Data Governance | `notebooks/chapter-08/` | Three notebooks, exercises, and two diagrams committed |
 | Remaining chapters | `notebooks/chapter-NN/` | Align to approved table of contents |
 
 ## Chapter package checklist
