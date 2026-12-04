@@ -1,0 +1,15 @@
+flowchart LR
+    S["Source snapshot or extract"] --> E["Read committed watermark"]
+    E --> F["Filter source cursor > watermark"]
+    F --> V["Validate and deduplicate"]
+    V --> M["Idempotent Delta MERGE"]
+    M --> R["Reconcile target"]
+    R --> C["Advance checkpoint"]
+    C -.-> E
+
+    classDef source fill:#e8f1fb,stroke:#3973ac,color:#17324d
+    classDef process fill:#eaf5ec,stroke:#438a55,color:#183b22
+    classDef state fill:#f5f0e6,stroke:#9a7b3f,color:#493719
+    class S source
+    class F,V,M,R process
+    class E,C state
