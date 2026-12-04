@@ -1,0 +1,16 @@
+flowchart TD
+    A[New Source File Arrives] --> B[Auto Loader Parses File]
+    B --> C[Compare with Stored Schema]
+    C --> D{Schema Change?}
+    D -->|No| E[Continue Ingestion]
+    D -->|Yes| F{Configured Evolution Mode}
+    F -->|addNewColumns| G[Update Stored Schema]
+    G --> H[Stream Stops for Schema Change]
+    H --> I[Workflow Restarts Stream]
+    I --> E
+    F -->|rescue| J[Capture Unexpected Data in Rescued Column]
+    F -->|failOnNewColumns| K[Fail and Alert Owner]
+    F -->|none| L[Do Not Evolve Declared Schema]
+    J --> M[Review and Quarantine or Approve]
+    K --> M
+    L --> M
