@@ -58,9 +58,9 @@ def main() -> None:
             errors.append(f"No Mermaid diagram for chapter {chapter}")
 
     mapping = mapping_path.read_text(encoding="utf-8")
-    chapter_rows = re.findall(r"^\| Chapter (\d+)\s+—", mapping, flags=re.MULTILINE)
-    expected = [str(i) for i in range(1, CHAPTER_COUNT + 1)]
-    if sorted(chapter_rows, key=int) != expected:
+    chapter_rows = [int(value) for value in re.findall(r"^\| Chapter (\d+)\s+—", mapping, flags=re.MULTILINE)]
+    expected = list(range(1, CHAPTER_COUNT + 1))
+    if sorted(chapter_rows) != expected:
         errors.append(
             "Chapter mapping must contain exactly one row for each chapter 1–32; "
             f"found {len(chapter_rows)} chapter rows"
