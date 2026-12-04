@@ -1,0 +1,76 @@
+flowchart TB
+  subgraph Sources["Enterprise sources"]
+    ERP["ERP / Finance"]
+    CRM["CRM / Commerce"]
+    Apps["SaaS / APIs / Files"]
+    Events["CDC / Kafka / IoT"]
+    Partners["Partner data"]
+  end
+
+  subgraph Ingest["Integration and ingestion"]
+    Connect["Lakeflow Connect / partner connectors"]
+    Auto["Auto Loader"]
+    Stream["Structured Streaming"]
+    Batch["Batch / CDC / federation"]
+  end
+
+  subgraph Lake["Lakehouse data foundation"]
+    Bronze[("Bronze — raw and replayable")]
+    Silver[("Silver — validated and conformed")]
+    Gold[("Gold — domain data products")]
+  end
+
+  subgraph Platform["Databricks platform capabilities"]
+    Process["Spark / Photon / SQL"]
+    Pipeline["Lakeflow Pipelines and Jobs"]
+    UC["Unity Catalog: access, lineage, audit"]
+    Quality["Quality, contracts and monitoring"]
+    ML["MLflow / Feature Engineering"]
+    GenAI["AI Search / Model Serving / Agents"]
+  end
+
+  subgraph Consumers["Consumption and products"]
+    BI["Databricks SQL / BI"]
+    AppsOut["Data and AI applications"]
+    APIs["Operational APIs / downstream stores"]
+    Share["Delta Sharing / Marketplace"]
+    Users["Analysts, data scientists and business teams"]
+  end
+
+  subgraph CrossCut["Cross-cutting enterprise controls"]
+    Sec["Identity, network, secrets and encryption"]
+    CICD["CI/CD, IaC and environment promotion"]
+    Obs["Observability, SLOs and incident response"]
+    Fin["FinOps, capacity and cost attribution"]
+    DR["Backup, HA and disaster recovery"]
+  end
+
+  ERP --> Connect
+  CRM --> Connect
+  Apps --> Auto
+  Events --> Stream
+  Partners --> Batch
+  Connect --> Bronze
+  Auto --> Bronze
+  Stream --> Bronze
+  Batch --> Bronze
+  Bronze --> Silver --> Gold
+  Process --> Bronze
+  Process --> Silver
+  Process --> Gold
+  Pipeline --> Process
+  UC --- Lake
+  Quality --- Lake
+  ML --> Gold
+  GenAI --> Gold
+  Gold --> BI
+  Gold --> AppsOut
+  Gold --> APIs
+  Gold --> Share
+  BI --> Users
+  AppsOut --> Users
+  Sec --- Platform
+  CICD --- Platform
+  Obs --- Platform
+  Fin --- Platform
+  DR --- Lake
