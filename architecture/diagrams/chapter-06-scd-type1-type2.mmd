@@ -1,0 +1,16 @@
+flowchart TB
+    A["Incoming customer change"] --> B{"Tracked attributes changed?"}
+    B -->|No| C["No dimension change"]
+    B -->|Yes| D{"Dimension strategy"}
+    D -->|Type 1| E["Overwrite current attribute values"]
+    D -->|Type 2| F["Expire current version"]
+    F --> G["Insert new current version"]
+    E --> H["Latest state only"]
+    G --> I["Historical versions retained"]
+
+    classDef decision fill:#f5f0e6,stroke:#9a7b3f,color:#493719
+    classDef type1 fill:#e8f1fb,stroke:#3973ac,color:#17324d
+    classDef type2 fill:#eaf5ec,stroke:#438a55,color:#183b22
+    class A,B,D decision
+    class C,E,H type1
+    class F,G,I type2
