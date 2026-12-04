@@ -1,0 +1,26 @@
+sequenceDiagram
+    participant U as User
+    participant A as Agent orchestrator
+    participant L as Language model
+    participant G as Policy and authorization
+    participant T as Governed tool
+    participant H as Human approver
+    participant O as Operations telemetry
+
+    U->>A: Submit task
+    A->>L: Task and permitted tool descriptions
+    L-->>A: Proposed tool and arguments
+    A->>A: Validate tool name and schema
+    A->>G: Authorize principal and action
+    G-->>A: Allow or deny
+    alt Allowed read operation
+        A->>T: Execute bounded read
+        T-->>A: Minimal result
+        A->>L: Tool result
+        L-->>A: Draft response
+    else Consequential write
+        A->>H: Submit proposal for approval
+        H-->>A: Approval or rejection
+    end
+    A->>O: Trace, metrics and audit event
+    A-->>U: Validated result or escalation
