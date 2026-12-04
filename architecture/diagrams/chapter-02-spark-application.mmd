@@ -1,0 +1,20 @@
+flowchart TB
+    U["User submits notebook / SQL workload"] --> D["Driver process"]
+    D --> S["SparkSession / SparkContext"]
+    S --> P["Logical plan"]
+    P --> O["Optimisation and physical planning"]
+    O --> J["Job"]
+    J --> ST["Stages"]
+    ST --> T["Tasks"]
+    T --> E1["Executor"]
+    T --> E2["Executor"]
+    E1 --> R["Results / shuffle / storage"]
+    E2 --> R
+    R --> D
+
+    classDef driver fill:#e8f1fb,stroke:#3973ac,color:#17324d
+    classDef plan fill:#f5f0e6,stroke:#9a7b3f,color:#493719
+    classDef exec fill:#eaf5ec,stroke:#438a55,color:#183b22
+    class U,D,S driver
+    class P,O,J,ST,T plan
+    class E1,E2,R exec
