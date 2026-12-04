@@ -7,6 +7,7 @@
 # COMMAND ----------
 
 from pyspark.sql import functions as F
+from decimal import Decimal
 from pyspark.sql.window import Window
 from pyspark.sql import types as T
 
@@ -25,9 +26,9 @@ target_schema = T.StructType([
 ])
 
 initial_products = [
-    (3001, "Coffee Maker", 2499.00, 10),
-    (3002, "Desk Lamp", 899.00, 11),
-    (3003, "Travel Mug", 499.00, 12),
+    (3001, "Coffee Maker", Decimal("2499.00"), 10),
+    (3002, "Desk Lamp", Decimal("899.00"), 11),
+    (3003, "Travel Mug", Decimal("499.00"), 12),
 ]
 initial_df = spark.createDataFrame(initial_products, target_schema)
 (
@@ -54,10 +55,10 @@ cdc_schema = T.StructType([
 ])
 
 events = [
-    (3001, "Coffee Maker", 2599.00, "U", 13),
-    (3002, "Desk Lamp", 899.00, "D", 14),
-    (3004, "Air Purifier", 6999.00, "I", 15),
-    (3001, "Coffee Maker Pro", 2899.00, "U", 16),
+    (3001, "Coffee Maker", Decimal("2599.00"), "U", 13),
+    (3002, "Desk Lamp", Decimal("899.00"), "D", 14),
+    (3004, "Air Purifier", Decimal("6999.00"), "I", 15),
+    (3001, "Coffee Maker Pro", Decimal("2899.00"), "U", 16),
 ]
 cdc = spark.createDataFrame(events, cdc_schema)
 
