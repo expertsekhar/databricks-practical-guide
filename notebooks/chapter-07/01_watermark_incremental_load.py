@@ -7,6 +7,7 @@
 # COMMAND ----------
 
 from pyspark.sql import functions as F
+from decimal import Decimal
 from pyspark.sql import types as T
 
 # COMMAND ----------
@@ -26,12 +27,12 @@ source_schema = T.StructType([
 ])
 
 source_rows = [
-    (7001, 501, 120.00, 1),
-    (7002, 502, 250.00, 2),
-    (7003, 503, 80.00, 3),
-    (7001, 501, 135.00, 4),
-    (7004, 504, 310.00, 5),
-    (7005, 505, 95.00, 6),
+    (7001, 501, Decimal("120.00"), 1),
+    (7002, 502, Decimal("250.00"), 2),
+    (7003, 503, Decimal("80.00"), 3),
+    (7001, 501, Decimal("135.00"), 4),
+    (7004, 504, Decimal("310.00"), 5),
+    (7005, 505, Decimal("95.00"), 6),
 ]
 source = spark.createDataFrame(source_rows, schema=source_schema)
 
