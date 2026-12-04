@@ -63,6 +63,10 @@ Databricks workspaces and cloud resources can incur charges. Use a development w
 
 The chapter-to-repository mapping is maintained in [docs/chapter-mapping.md](docs/chapter-mapping.md). Notebook and lab names will follow the final book table of contents; this mapping is intended to keep code and manuscript versions aligned.
 
+## Repository quality and publication readiness
+
+See the [repository quality review](docs/repository-quality-review.md) for the verified chapter inventory, documentation correction and remaining release-readiness gates. Notebook source files are committed learning assets; live Databricks execution and environment-specific validation remain required before publication.
+
 ## License
 
 The repository license will be specified in [LICENSE](LICENSE). Unless and until a license is added, all rights are reserved by the copyright holder. See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidance.
