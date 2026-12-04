@@ -18,11 +18,18 @@ This file tracks alignment between the approved manuscript, notebooks, labs, exe
 | Chapter 12 — Lakeflow Declarative Pipelines | notebooks/chapter-12/ | Three notebooks, exercises and two diagrams committed |
 | Chapter 13 — Performance Tuning and Optimisation | notebooks/chapter-13/ | Three notebooks, exercises and two diagrams committed |
 | Chapter 14 — Databricks Machine Learning and MLflow | notebooks/chapter-14/ | Three notebooks, exercises and two diagrams committed |
-| Chapter 15 — Databricks Feature Engineering and Feature Store | notebooks/chapter-15/ | Three notebooks, exercises and two diagrams committed |\n| Chapter 16 — Databricks Generative AI and LLM Applications | notebooks/chapter-16/ | Three notebooks, exercises and two diagrams committed |\n| Chapter 17 — Databricks AI Agents and Agent Frameworks | notebooks/chapter-17/ | Three notebooks, exercises and two diagrams committed |\n| Chapter 18 — Databricks AI Governance, Security and Responsible AI | notebooks/chapter-18/ | Three notebooks, exercises and two diagrams committed |\n| Chapter 19 — Databricks Data Sharing, Delta Sharing and Data Marketplace | notebooks/chapter-19/ | Three notebooks, exercises and two diagrams committed |
+| Chapter 15 — Databricks Feature Engineering and Feature Store | notebooks/chapter-15/ | Three notebooks, exercises and two diagrams committed |
+| Chapter 16 — Databricks Generative AI and LLM Applications | notebooks/chapter-16/ | Three notebooks, exercises and two diagrams committed |
+| Chapter 17 — Databricks AI Agents and Agent Frameworks | notebooks/chapter-17/ | Three notebooks, exercises and two diagrams committed |
+| Chapter 18 — Databricks AI Governance, Security and Responsible AI | notebooks/chapter-18/ | Three notebooks, exercises and two diagrams committed |
+| Chapter 19 — Databricks Data Sharing, Delta Sharing and Data Marketplace | notebooks/chapter-19/ | Three notebooks, exercises and two diagrams committed |
 | Chapter 20 — Databricks SQL, Lakehouse Analytics and BI Integration | notebooks/chapter-20/ | Three notebooks, exercises and two diagrams committed |
 | Chapter 21 — Databricks Generative AI, Mosaic AI and LLM Applications | notebooks/chapter-21/ | Three notebooks, exercises and two diagrams committed |
 | Chapter 22 — Retrieval-Augmented Generation (RAG) with Databricks AI Search | notebooks/chapter-22/ | Three notebooks, exercises and two diagrams committed |
 | Chapter 23 — Databricks AI Agents and Agent Framework | notebooks/chapter-23/ | Three notebooks, exercises and two diagrams committed |
+| Chapter 24 — Multi-Agent Systems and Agentic Workflow Orchestration | notebooks/chapter-24/ | Three notebooks, exercises and two diagrams committed |
+| Chapter 25 — Databricks Model Serving and Real-Time AI Inference | notebooks/chapter-25/ | Three notebooks, exercises and two diagrams committed |
+| Chapter 26 — Production Engineering, CI/CD and Declarative Automation Bundles | notebooks/chapter-26/ | Three notebooks, exercises and two diagrams committed |
 
 ## Chapter package checklist
 
@@ -35,5 +42,3 @@ This file tracks alignment between the approved manuscript, notebooks, labs, exe
 - [ ] Diagrams use consistent naming and terminology.
 - [ ] Version-sensitive APIs and service assumptions are stated.
 - [ ] Notebook assets are validated in a representative Databricks workspace before publication.
-| Chapter 24 — Multi-Agent Systems and Agentic Workflow Orchestration | notebooks/chapter-24/ | Three notebooks, exercises and two diagrams committed |
-| Chapter 25 — Databricks Model Serving and Real-Time AI Inference | notebooks/chapter-25/ | Three notebooks, exercises and two diagrams committed |
