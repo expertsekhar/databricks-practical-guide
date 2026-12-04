@@ -1,0 +1,17 @@
+flowchart TD
+    USER[Employee or business user] --> APP[Agent application]
+    APP --> AUTH[Identity and authorization]
+    AUTH --> LOOP[Agent harness and bounded loop]
+    LOOP <--> MODEL[Approved model through Unity Gateway]
+    LOOP --> TOOLS[Allowlisted tools]
+    TOOLS --> UC[Unity Catalog functions and governed data]
+    TOOLS --> MCP[Approved MCP servers]
+    TOOLS --> API[Enterprise APIs]
+    LOOP <--> STATE[Session state and managed memory]
+    LOOP --> APPROVAL[Human approval workflow]
+    APPROVAL --> ACTION[Authorized business action]
+    LOOP --> TRACE[MLflow traces and evaluation]
+    TRACE --> GOV[Governance, monitoring and incident response]
+    UC --> GOV
+    MCP --> GOV
+    API --> GOV
