@@ -1,0 +1,14 @@
+flowchart LR
+    A["Customers"] --> J["Join"]
+    B["Orders"] --> J
+    J --> C["CTE / filtered detail"]
+    C --> G["GROUPING SETS / ROLLUP / CUBE"]
+    G --> W["Window calculations"]
+    W --> O["Ranked analytical result"]
+
+    classDef source fill:#e8f1fb,stroke:#3973ac,color:#17324d
+    classDef transform fill:#eaf5ec,stroke:#438a55,color:#183b22
+    classDef result fill:#f5f0e6,stroke:#9a7b3f,color:#493719
+    class A,B source
+    class J,C,G,W transform
+    class O result
