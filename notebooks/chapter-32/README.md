@@ -43,5 +43,5 @@ This chapter is a strategic and technical reference blueprint, not a vendor impl
 
 - [Databricks lakehouse architecture](https://docs.databricks.com/aws/en/lakehouse-architecture/)
 - [Unity Catalog governance](https://docs.databricks.com/aws/en/data-governance/unity-catalog/)
-- [Databricks reference architectures](https://www.databricks.com/solutions/architecture)
-- [Databricks Well-Architected Framework](https://www.databricks.com/product/well-architected-framework)
+- [Databricks reference architectures](https://docs.databricks.com/aws/en/getting-started/architecture)
+- [Databricks Well-Architected Framework](https://docs.databricks.com/aws/en/lakehouse-architecture/)
