@@ -92,7 +92,7 @@ asset_summary = (condition.groupBy("asset_id")
     .agg(
         F.max("temperature_c").alias("max_temperature_c"),
         F.max("vibration_mm_s").alias("max_vibration_mm_s"),
-        F.sum(F.col("condition_signal") == "INSPECT").alias("inspection_signal_count"),
+        F.sum(F.when(F.col("condition_signal") == "INSPECT", 1).otherwise(0)).alias("inspection_signal_count"),
         F.max("event_time").alias("last_event_time")
     ))
 display(asset_summary)
