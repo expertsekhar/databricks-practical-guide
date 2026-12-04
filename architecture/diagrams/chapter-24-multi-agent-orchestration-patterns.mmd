@@ -1,0 +1,13 @@
+flowchart LR
+    REQ[Task request] --> ROUTER[Orchestrator]
+    ROUTER -->|Sequential dependency| A1[Specialist A]
+    A1 -->|Validated output| A2[Specialist B]
+    A2 --> FANIN[Result validation and synthesis]
+    ROUTER -->|Independent tasks| P1[Specialist C]
+    ROUTER -->|Independent tasks| P2[Specialist D]
+    P1 --> FANIN
+    P2 --> FANIN
+    FANIN -->|Complete evidence| OUT[Final response]
+    FANIN -->|Missing/conflicting evidence| REC[Retry, authoritative lookup or escalation]
+    REC --> FANIN
+    FANIN -->|Consequential action| APPROVE[Human approval gate]
