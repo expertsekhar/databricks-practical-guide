@@ -36,3 +36,4 @@ This file tracks alignment between the approved manuscript, notebooks, labs, exe
 - [ ] Version-sensitive APIs and service assumptions are stated.
 - [ ] Notebook assets are validated in a representative Databricks workspace before publication.
 | Chapter 24 — Multi-Agent Systems and Agentic Workflow Orchestration | notebooks/chapter-24/ | Three notebooks, exercises and two diagrams committed |
+| Chapter 25 — Databricks Model Serving and Real-Time AI Inference | notebooks/chapter-25/ | Three notebooks, exercises and two diagrams committed |
