@@ -76,7 +76,8 @@ jobs:
             echo "Validating $diagram"
             npx --yes @mermaid-js/mermaid-cli@11.4.2 \
               --input "$diagram" \
-              --output "/tmp/diagram-${count}.svg"
+              --output "/tmp/diagram-${count}.svg" \\
+              --puppeteerConfigFile scripts/puppeteer-config.json
           done < <(find architecture/diagrams -type f -name '*.mmd' -print0)
           test "$count" -gt 0
           echo "Successfully rendered $count Mermaid diagrams."
