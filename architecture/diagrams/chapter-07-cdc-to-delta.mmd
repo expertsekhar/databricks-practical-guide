@@ -1,0 +1,19 @@
+flowchart TB
+    DB["Operational database"] --> LOG["Transaction log / CDC connector"]
+    LOG --> RAW["Immutable CDC event log"]
+    RAW --> ORD["Validate and order by source version"]
+    ORD --> D{"Operation"}
+    D -->|Insert / Update| UPSERT["Delta MERGE upsert"]
+    D -->|Delete| DELETE["Delta MERGE delete"]
+    UPSERT --> CUR["Current-state Delta table"]
+    DELETE --> CUR
+    RAW --> AUDIT["CDC audit and tombstone history"]
+    CUR --> DOWN["Gold models / downstream consumers"]
+    AUDIT --> DOWN
+
+    classDef source fill:#e8f1fb,stroke:#3973ac,color:#17324d
+    classDef process fill:#eaf5ec,stroke:#438a55,color:#183b22
+    classDef store fill:#f5f0e6,stroke:#9a7b3f,color:#493719
+    class DB,LOG source
+    class ORD,D,UPSERT,DELETE process
+    class RAW,CUR,AUDIT,DOWN store
