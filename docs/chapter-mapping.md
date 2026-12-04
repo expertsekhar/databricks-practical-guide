@@ -22,6 +22,7 @@ This file tracks alignment between the approved manuscript, notebooks, labs, exe
 | Chapter 20 — Databricks SQL, Lakehouse Analytics and BI Integration | notebooks/chapter-20/ | Three notebooks, exercises and two diagrams committed |
 | Chapter 21 — Databricks Generative AI, Mosaic AI and LLM Applications | notebooks/chapter-21/ | Three notebooks, exercises and two diagrams committed |
 | Chapter 22 — Retrieval-Augmented Generation (RAG) with Databricks AI Search | notebooks/chapter-22/ | Three notebooks, exercises and two diagrams committed |
+| Chapter 23 — Databricks AI Agents and Agent Framework | notebooks/chapter-23/ | Three notebooks, exercises and two diagrams committed |
 
 ## Chapter package checklist
 
