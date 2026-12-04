@@ -1,0 +1,20 @@
+flowchart TB
+  Strategy["Enterprise strategy and measurable outcomes"] --> Portfolio["Prioritised data and AI portfolio"]
+  Portfolio --> Foundations["Platform, identity, governance and data foundations"]
+  Foundations --> Products["Domain-owned data products"]
+  Products --> Intelligence["Analytics, ML and governed GenAI"]
+  Intelligence --> Workflow["Business workflows and human decisions"]
+  Workflow --> Outcomes["Adoption and realised business value"]
+  Outcomes --> Review["Executive value, risk and architecture review"]
+  Review --> Strategy
+
+  subgraph Enablers["Continuous enterprise enablers"]
+    People["Skills and change management"]
+    Reliability["SRE, resilience and observability"]
+    FinOps["FinOps and capacity management"]
+    Security["Privacy, security and responsible AI"]
+  end
+  People -. enables .-> Portfolio
+  Reliability -. governs .-> Products
+  FinOps -. optimises .-> Foundations
+  Security -. controls .-> Intelligence
