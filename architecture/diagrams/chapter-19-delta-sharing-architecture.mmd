@@ -1,0 +1,17 @@
+flowchart LR
+    subgraph Provider[GlobalMart provider account]
+        P1[Operational sources]
+        P2[Curated Delta tables]
+        P3[Unity Catalog governance]
+        P4[Delta Sharing share]
+        P1 --> P2 --> P3 --> P4
+    end
+    P4 -->|Authorized share| R1
+    subgraph Recipient[Partner recipient]
+        R1[Recipient identity and activation]
+        R2[Recipient catalog or Delta Sharing client]
+        R3[Partner analytics]
+        R1 --> R2 --> R3
+    end
+    P3 --> A[Audit and access governance]
+    R2 --> A
