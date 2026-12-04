@@ -1,0 +1,22 @@
+flowchart TD
+    A[Developer change] --> B[Git branch and pull request]
+    B --> C[Code review and policy checks]
+    C --> D[Lint, unit tests and secret scanning]
+    D --> E{Checks pass?}
+    E -- No --> F[Fix and resubmit]
+    F --> B
+    E -- Yes --> G[Bundle validation]
+    G --> H[Deploy to development]
+    H --> I[Integration and data-contract tests]
+    I --> J{Staging criteria met?}
+    J -- No --> F
+    J -- Yes --> K[Staging deployment and smoke test]
+    K --> L[Production approval gate]
+    L --> M[Production bundle deployment]
+    M --> N[Post-deployment verification]
+    N --> O[Monitor quality, reliability and cost]
+    O --> P{Healthy?}
+    P -- Yes --> Q[Release closed with evidence]
+    P -- No --> R[Incident response and recovery]
+    R --> S[Forward fix or controlled rollback]
+    S --> O
