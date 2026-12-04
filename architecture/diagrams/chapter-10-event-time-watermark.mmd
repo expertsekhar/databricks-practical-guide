@@ -1,0 +1,11 @@
+flowchart TD
+    A[Event created at business source] --> B[Event carries event_time]
+    B --> C[Event arrives at streaming platform]
+    C --> D[Processing-time ingestion]
+    D --> E[Event-time window assignment]
+    E --> F[Watermark advances from observed event-time progress]
+    F --> G{Event within retained lateness/state horizon?}
+    G -->|Yes| H[Update window or state]
+    G -->|No| I[Late-event policy]
+    I --> J[Quarantine, correction stream or batch reconciliation]
+    H --> K[Publish aggregate when output semantics allow]
