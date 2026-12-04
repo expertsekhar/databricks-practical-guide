@@ -1,0 +1,22 @@
+flowchart TD
+    USER[Business user] --> APP[GlobalMart operations app]
+    APP --> AUTH[Identity and request policy]
+    AUTH --> ORCH[Orchestrator / supervisor]
+    ORCH --> INV[Inventory specialist]
+    ORCH --> CUST[Customer-impact specialist]
+    ORCH --> POL[Policy specialist]
+    ORCH --> ANA[Analytics specialist]
+    INV --> UC[(Unity Catalog governed data)]
+    CUST --> UC
+    POL --> KB[Approved policy knowledge / AI Search]
+    ANA --> UC
+    INV --> OBS[Evidence and typed result contracts]
+    CUST --> OBS
+    POL --> OBS
+    ANA --> OBS
+    OBS --> SYN[Validation, conflict handling and synthesis]
+    SYN --> HUMAN[Human review for consequential action]
+    HUMAN --> WF[Authorized business workflow]
+    ORCH --> TRACE[MLflow traces, evaluation and monitoring]
+    SYN --> TRACE
+    TRACE --> GOV[Security, governance and operations]
