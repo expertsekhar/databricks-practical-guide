@@ -1,0 +1,17 @@
+flowchart TB
+    Q["Spark SQL / DataFrame client"] --> R["Delta transaction layer"]
+    R --> L["Transaction log: _delta_log"]
+    R --> D["Parquet data files"]
+    L --> S["Committed table snapshot"]
+    D --> S
+    S --> O["Consistent reads"]
+    R --> W["ACID writes: INSERT / UPDATE / DELETE / MERGE"]
+    W --> L
+    W --> D
+
+    classDef client fill:#e8f1fb,stroke:#3973ac,color:#17324d
+    classDef delta fill:#f5f0e6,stroke:#9a7b3f,color:#493719
+    classDef storage fill:#eaf5ec,stroke:#438a55,color:#183b22
+    class Q client
+    class R,W,S delta
+    class L,D,O storage
