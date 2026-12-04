@@ -1,0 +1,21 @@
+sequenceDiagram
+    participant U as User
+    participant A as Agent
+    participant M as Model
+    participant T as Governed tools
+    participant H as Human approver
+    participant B as Business system
+    U->>A: Request replenishment recommendation
+    A->>M: Intent and available tool contracts
+    M-->>A: Proposed inventory lookup
+    A->>A: Validate tool and arguments
+    A->>T: Read inventory for SKU
+    T-->>A: Stock observation
+    A->>M: Observation and task context
+    M-->>A: Propose replenishment quantity
+    A->>A: Validate policy and prepare draft
+    A-->>U: Draft recommendation and request reference
+    H->>B: Review and approve/reject request
+    B-->>A: Authoritative approval outcome
+    Note over A,B: Submission requires separate authorization and verified approval
+    A->>A: Record trace and final status
