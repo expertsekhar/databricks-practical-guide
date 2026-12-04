@@ -1,0 +1,18 @@
+flowchart LR
+    ID["Identity provider<br/>Users / Groups / Service principals"] --> WS["Databricks workspace access"]
+    ID --> UC["Unity Catalog privileges"]
+    UC --> OBJ["Catalogs / Schemas / Tables / Volumes"]
+    OBJ --> FG["Fine-grained policies<br/>Row filters / Column masks"]
+    FG --> DATA["Governed data access"]
+    DATA --> LIN["Lineage and metadata"]
+    DATA --> AUD["Audit events"]
+    LIN --> REV["Governance review"]
+    AUD --> REV
+    REV --> ID
+
+    classDef identity fill:#e8f1fb,stroke:#3973ac,color:#17324d
+    classDef policy fill:#f5f0e6,stroke:#9a7b3f,color:#493719
+    classDef evidence fill:#eaf5ec,stroke:#438a55,color:#183b22
+    class ID,WS identity
+    class UC,OBJ,FG,DATA policy
+    class LIN,AUD,REV evidence
