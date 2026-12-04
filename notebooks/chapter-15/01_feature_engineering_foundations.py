@@ -24,8 +24,8 @@ ORDERS_TABLE = f"{CATALOG}.{SCHEMA}.orders"
 sample_schema = T.StructType([
     T.StructField("order_id", T.StringType(), False),
     T.StructField("customer_id", T.StringType(), False),
-    T.StructField("order_ts", T.TimestampType(), False),
-    T.StructField("order_amount", T.DecimalType(12, 2), False),
+    T.StructField("order_ts", T.StringType(), False),
+    T.StructField("order_amount", T.StringType(), False),
     T.StructField("order_status", T.StringType(), False),
 ])
 sample_rows = [
@@ -37,7 +37,7 @@ sample_rows = [
     ("O1006","C003","2025-02-15 11:00:00","340.00","CANCELLED"),
 ]
 orders = spark.createDataFrame(sample_rows, sample_schema)
-orders = orders.withColumn("order_ts", F.to_timestamp("order_ts"))
+orders = (orders\n    .withColumn("order_ts", F.to_timestamp("order_ts"))\n    .withColumn("order_amount", F.col("order_amount").cast("decimal(12,2)"))\n)
 display(orders)
 
 # COMMAND ----------
