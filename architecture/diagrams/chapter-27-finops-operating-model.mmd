@@ -1,0 +1,14 @@
+flowchart TB
+    A[Databricks workloads] --> B[Billing and system telemetry]
+    B --> C[Usage normalisation]
+    C --> D[Tag and identity attribution]
+    D --> E[Cost allocation model]
+    E --> F[FinOps dashboards and forecasts]
+    F --> G[Engineering workload owners]
+    F --> H[Finance and business owners]
+    G --> I[Optimisation experiments]
+    H --> J[Budget and investment decisions]
+    I --> K[Performance, reliability and unit economics]
+    J --> K
+    K --> L[Measured savings and business value]
+    L --> F
