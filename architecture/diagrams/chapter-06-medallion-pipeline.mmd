@@ -1,0 +1,17 @@
+flowchart LR
+    S["Source systems<br/>POS / Web / ERP"] --> B["Bronze<br/>Raw, traceable Delta"]
+    B --> V["Validation and profiling"]
+    V -->|Valid records| L["Silver<br/>Cleansed, conformed Delta"]
+    V -->|Rejected records| Q["Quarantine<br/>Errors and lineage"]
+    L --> T["Business transformations"]
+    T --> G["Gold<br/>Data products and marts"]
+    G --> C["BI / Analytics / AI"]
+
+    classDef source fill:#e8f1fb,stroke:#3973ac,color:#17324d
+    classDef bronze fill:#f5f0e6,stroke:#9a7b3f,color:#493719
+    classDef silver fill:#eaf5ec,stroke:#438a55,color:#183b22
+    classDef gold fill:#f3eafb,stroke:#8a5ab0,color:#39234b
+    class S source
+    class B,V bronze
+    class L,Q,T silver
+    class G,C gold
