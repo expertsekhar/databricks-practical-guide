@@ -1,0 +1,15 @@
+flowchart TB
+    A["Source DataFrames<br/>Customers / Orders / Products"] --> B["Schema and type validation"]
+    B --> C["Standardise and cleanse"]
+    C --> D["Filter and project"]
+    D --> E["Join related datasets"]
+    E --> F["Aggregate business metrics"]
+    F --> G["Window analytics"]
+    G --> H["Customer / Sales analytics output"]
+
+    classDef source fill:#e8f1fb,stroke:#3973ac,color:#17324d
+    classDef transform fill:#eaf5ec,stroke:#438a55,color:#183b22
+    classDef analytics fill:#f5f0e6,stroke:#9a7b3f,color:#493719
+    class A source
+    class B,C,D,E transform
+    class F,G,H analytics
