@@ -1,0 +1,53 @@
+flowchart TB
+  subgraph Sources["Databricks workload signals"]
+    Jobs["Lakeflow Jobs and task runs"]
+    Pipes["Lakeflow pipelines and event logs"]
+    Spark["Spark UI, event logs, driver and executor logs"]
+    SQL["SQL warehouses and query history"]
+    AI["Model serving, MLflow traces and AI workloads"]
+    Data["Freshness, volume and quality checks"]
+    Security["Audit and access events"]
+  end
+
+  subgraph Collect["Collection and correlation"]
+    Sys["Unity Catalog system tables"]
+    Events["Pipeline event logs and job notifications"]
+    Metrics["Application metrics, traces and structured logs"]
+    Context["Workload metadata: owner, domain, environment, criticality"]
+  end
+
+  subgraph Ops["Observability and operations"]
+    Dash["Operational dashboards"]
+    Alerts["Threshold and anomaly alerts"]
+    SLO["SLIs, SLOs and error budgets"]
+    Triage["Incident triage and correlation"]
+    Runbook["Runbooks, escalation and postmortems"]
+  end
+
+  subgraph Outcomes["Operational outcomes"]
+    Reliable["Reliable data products"]
+    Timely["Fresh business information"]
+    Safe["Governed and secure AI services"]
+    Efficient["Predictable performance and cost"]
+  end
+
+  Jobs --> Sys
+  SQL --> Sys
+  Pipes --> Events
+  Spark --> Metrics
+  AI --> Metrics
+  Data --> Events
+  Security --> Sys
+  Sys --> Dash
+  Events --> Dash
+  Metrics --> Dash
+  Context --> Dash
+  Dash --> Alerts
+  Dash --> SLO
+  Alerts --> Triage
+  SLO --> Triage
+  Triage --> Runbook
+  Runbook --> Reliable
+  Runbook --> Timely
+  Runbook --> Safe
+  Runbook --> Efficient
