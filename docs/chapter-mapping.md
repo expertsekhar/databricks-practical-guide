@@ -11,6 +11,7 @@ The final manuscript table of contents should be copied here before chapter-leve
 | Chapter 03 — PySpark Programming in Depth | `notebooks/chapter-03/` | Three notebooks, exercises, and two diagrams committed |
 | Chapter 04 — Spark SQL and Advanced Query Engineering | `notebooks/chapter-04/` | Two notebooks, exercises, and two diagrams committed |
 | Chapter 05 — Delta Lake Fundamentals | `notebooks/chapter-05/` | Three notebooks, exercises, and two diagrams committed |
+| Chapter 06 — Medallion Architecture and Lakehouse Engineering | `notebooks/chapter-06/` | Three notebooks, exercises, and two diagrams committed |
 | Remaining chapters | `notebooks/chapter-NN/` | Align to approved table of contents |
 
 ## Chapter package checklist
