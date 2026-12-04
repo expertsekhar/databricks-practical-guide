@@ -35,3 +35,4 @@ This file tracks alignment between the approved manuscript, notebooks, labs, exe
 - [ ] Diagrams use consistent naming and terminology.
 - [ ] Version-sensitive APIs and service assumptions are stated.
 - [ ] Notebook assets are validated in a representative Databricks workspace before publication.
+| Chapter 24 — Multi-Agent Systems and Agentic Workflow Orchestration | notebooks/chapter-24/ | Three notebooks, exercises and two diagrams committed |
