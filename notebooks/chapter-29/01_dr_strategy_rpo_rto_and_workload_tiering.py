@@ -6,7 +6,7 @@
 
 # COMMAND ----------
 
-from pyspark.sql import functions as F
+from pyspark.sql import functions as F, Window
 
 # Illustrative GlobalMart recovery objectives. These are planning examples,
 # not vendor guarantees or contractual service levels.
