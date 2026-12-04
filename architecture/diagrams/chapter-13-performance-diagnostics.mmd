@@ -1,0 +1,17 @@
+flowchart TD
+    A[Define workload and SLO] --> B[Capture baseline]
+    B --> C[Inspect query plan]
+    C --> D[Inspect runtime profile]
+    D --> E{Dominant bottleneck?}
+    E -->|Scan or I/O| F[Review filters and data layout]
+    E -->|Shuffle or join| G[Review join strategy and partitioning]
+    E -->|Skew or spill| H[Review hot keys and task distribution]
+    E -->|Compute saturation| I[Review concurrency and compute sizing]
+    F --> J[Apply one controlled change]
+    G --> J
+    H --> J
+    I --> J
+    J --> K[Re-run correctness and benchmark]
+    K --> L{SLO and cost improved?}
+    L -->|Yes| M[Document and promote]
+    L -->|No| C
