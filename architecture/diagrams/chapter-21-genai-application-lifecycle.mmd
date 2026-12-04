@@ -1,0 +1,12 @@
+flowchart TD
+    A[Business use case and risk classification] --> B[Select model access pattern]
+    B --> C[Prompt and output contract]
+    C --> D[Build application and context pipeline]
+    D --> E[Evaluate quality, safety, latency and cost]
+    E --> F{Release gates passed?}
+    F -- No --> G[Improve prompt, model or application]
+    G --> D
+    F -- Yes --> H[Deploy through approved serving path]
+    H --> I[Monitor traces, feedback and incidents]
+    I --> J[Continuous evaluation and controlled updates]
+    J --> C
