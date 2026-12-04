@@ -1,0 +1,16 @@
+flowchart TD
+    TRAIN[Training and evaluation] --> MLFLOW[MLflow model artifact]
+    MLFLOW --> UC[Unity Catalog model registry]
+    UC --> APPROVE[Model approval and release gate]
+    APPROVE --> SERVE[Databricks Model Serving endpoint]
+    CLIENT[Application or BI client] --> AUTH[OAuth / endpoint access control]
+    AUTH --> SERVE
+    SERVE --> PRE[Input validation and preprocessing]
+    PRE --> MODEL[Versioned model inference]
+    MODEL --> POST[Post-processing and response schema]
+    POST --> CLIENT
+    SERVE --> OBS[Endpoint metrics and logs]
+    MODEL --> QUALITY[Prediction quality and drift]
+    OBS --> OPS[Monitoring, alerts and SLOs]
+    QUALITY --> OPS
+    OPS --> GOV[Governance, rollback and FinOps]
