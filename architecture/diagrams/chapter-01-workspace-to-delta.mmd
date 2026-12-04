@@ -1,0 +1,17 @@
+flowchart TD
+    A["Databricks Workspace"] --> B["Compute: Spark"]
+    B --> C["Notebook: Python / PySpark"]
+    C --> D["Synthetic GlobalMart Records"]
+    D --> E["Spark DataFrame"]
+    E --> F["Catalog"]
+    F --> G["Schema"]
+    G --> H["Delta Table: customers"]
+    H --> I["SQL Queries and Validation"]
+    I --> J["DESCRIBE DETAIL / HISTORY"]
+
+    classDef platform fill:#e8f1fb,stroke:#3973ac,color:#17324d
+    classDef data fill:#eaf5ec,stroke:#438a55,color:#183b22
+    classDef governance fill:#f5f0e6,stroke:#9a7b3f,color:#493719
+    class A,B,C platform
+    class D,E,H,I,J data
+    class F,G governance
