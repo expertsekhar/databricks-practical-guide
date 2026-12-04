@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant User as BI user
+    participant BI as BI client
+    participant WH as SQL warehouse
+    participant UC as Unity Catalog
+    participant Lake as Delta Lake tables
+    User->>BI: Open report or refresh dataset
+    BI->>WH: Connect using approved identity
+    WH->>UC: Check catalog and object privileges
+    UC-->>WH: Authorization decision
+    WH->>Lake: Execute governed SQL query
+    Lake-->>WH: Return query results
+    WH-->>BI: Results and metadata
+    BI-->>User: Visualise trusted metrics
