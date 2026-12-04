@@ -1,0 +1,15 @@
+flowchart LR
+    A[Governed Delta Data] --> B[Point-in-Time Feature Engineering]
+    B --> C[Training and Validation Dataset]
+    C --> D[Model Training]
+    D --> E[MLflow Experiment Tracking]
+    E --> F[Evaluation and Approval]
+    F --> G[Unity Catalog Model Registry]
+    G --> H[Batch Inference]
+    G --> I[Online Model Serving]
+    H --> J[Prediction Delta Table]
+    I --> K[Application Response]
+    J --> L[Outcome and Drift Monitoring]
+    K --> L
+    L --> M[Governed Retraining Review]
+    M --> D
