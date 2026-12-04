@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant Source as Knowledge source
+    participant Pipe as Ingestion pipeline
+    participant Delta as Delta knowledge table
+    participant Index as Databricks AI Search
+    participant App as RAG application
+    participant Model as LLM endpoint
+    Source->>Pipe: New or updated document
+    Pipe->>Pipe: Parse, classify and chunk
+    Pipe->>Delta: Write versioned chunks and metadata
+    Delta-->>Index: Delta Sync change feed
+    App->>Index: Query with identity-aware filters
+    Index-->>App: Ranked evidence and metadata
+    App->>Model: Question plus bounded evidence
+    Model-->>App: Draft grounded answer
+    App->>App: Validate citations and policy
+    App-->>App: Return answer and record trace
