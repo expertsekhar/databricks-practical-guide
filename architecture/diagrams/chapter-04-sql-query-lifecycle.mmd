@@ -1,0 +1,15 @@
+flowchart TB
+    U["SQL statement"] --> P["Parse and analyse"]
+    P --> L["Logical plan"]
+    L --> C["Catalyst optimisation"]
+    C --> PH["Physical plan selection"]
+    PH --> AQE["Adaptive Query Execution<br/>when enabled and applicable"]
+    AQE --> EX["Distributed execution"]
+    EX --> R["Result / persisted output"]
+
+    classDef sql fill:#e8f1fb,stroke:#3973ac,color:#17324d
+    classDef planning fill:#f5f0e6,stroke:#9a7b3f,color:#493719
+    classDef run fill:#eaf5ec,stroke:#438a55,color:#183b22
+    class U sql
+    class P,L,C,PH,AQE planning
+    class EX,R run
