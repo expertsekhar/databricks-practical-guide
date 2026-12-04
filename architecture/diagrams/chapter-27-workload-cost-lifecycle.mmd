@@ -1,0 +1,15 @@
+flowchart LR
+    A[Workload demand] --> B[Workload classification]
+    B --> C[Compute and service selection]
+    C --> D[Tagging and policy controls]
+    D --> E[Execution]
+    E --> F[Usage and performance telemetry]
+    F --> G[Cost attribution]
+    G --> H[Cost per successful outcome]
+    H --> I{Meets SLO and budget?}
+    I -- Yes --> J[Operate and monitor]
+    I -- No --> K[Profile and diagnose]
+    K --> L[Right-size or redesign]
+    L --> C
+    J --> M[Monthly FinOps review]
+    M --> K
