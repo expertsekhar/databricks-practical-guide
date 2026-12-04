@@ -15,7 +15,7 @@ from pyspark.sql import types as T
 # COMMAND ----------
 feature_schema = T.StructType([
     T.StructField("customer_id", T.StringType(), False),
-    T.StructField("feature_ts", T.TimestampType(), False),
+    T.StructField("feature_ts", T.StringType(), False),
     T.StructField("orders_90d", T.IntegerType(), False),
     T.StructField("spend_90d", T.DoubleType(), False),
 ])
@@ -38,7 +38,7 @@ display(feature_history.orderBy("customer_id","feature_ts"))
 # COMMAND ----------
 label_schema = T.StructType([
     T.StructField("customer_id", T.StringType(), False),
-    T.StructField("prediction_ts", T.TimestampType(), False),
+    T.StructField("prediction_ts", T.StringType(), False),
     T.StructField("repeat_order_30d", T.IntegerType(), False),
 ])
 label_rows = [
