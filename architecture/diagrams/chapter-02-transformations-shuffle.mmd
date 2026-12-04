@@ -1,0 +1,12 @@
+flowchart LR
+    A["Input partitions"] --> B["filter / select"]
+    B --> C["Output partitions"]
+    C --> D["groupBy / join"]
+    D --> E["Shuffle exchange"]
+    E --> F["New partition layout"]
+    F --> G["Aggregation / join result"]
+
+    classDef narrow fill:#eaf5ec,stroke:#438a55,color:#183b22
+    classDef wide fill:#f5f0e6,stroke:#9a7b3f,color:#493719
+    class B,C narrow
+    class D,E,F,G wide
