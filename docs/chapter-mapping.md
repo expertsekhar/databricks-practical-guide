@@ -18,7 +18,7 @@ This file tracks alignment between the approved manuscript, notebooks, labs, exe
 | Chapter 12 — Lakeflow Declarative Pipelines | notebooks/chapter-12/ | Three notebooks, exercises and two diagrams committed |
 | Chapter 13 — Performance Tuning and Optimisation | notebooks/chapter-13/ | Three notebooks, exercises and two diagrams committed |
 | Chapter 14 — Databricks Machine Learning and MLflow | notebooks/chapter-14/ | Three notebooks, exercises and two diagrams committed |
-| Chapter 15 — Databricks Feature Engineering and Feature Store | notebooks/chapter-15/ | Three notebooks, exercises and two diagrams committed |\n| Chapter 16 — Databricks Generative AI and LLM Applications | notebooks/chapter-16/ | Three notebooks, exercises and two diagrams committed |\n| Chapter 17 — Databricks AI Agents and Agent Frameworks | notebooks/chapter-17/ | Three notebooks, exercises and two diagrams committed |
+| Chapter 15 — Databricks Feature Engineering and Feature Store | notebooks/chapter-15/ | Three notebooks, exercises and two diagrams committed |\n| Chapter 16 — Databricks Generative AI and LLM Applications | notebooks/chapter-16/ | Three notebooks, exercises and two diagrams committed |\n| Chapter 17 — Databricks AI Agents and Agent Frameworks | notebooks/chapter-17/ | Three notebooks, exercises and two diagrams committed |\n| Chapter 18 — Databricks AI Governance, Security and Responsible AI | notebooks/chapter-18/ | Three notebooks, exercises and two diagrams committed |
 
 ## Chapter package checklist
 
