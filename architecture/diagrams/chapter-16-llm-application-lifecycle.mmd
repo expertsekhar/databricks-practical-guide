@@ -1,0 +1,20 @@
+sequenceDiagram
+    participant U as User
+    participant A as Application
+    participant G as Governance layer
+    participant R as Retrieval service
+    participant V as Vector Search
+    participant M as Model endpoint
+    participant E as Evaluation and telemetry
+
+    U->>A: Ask question
+    A->>G: Authenticate and authorize
+    G-->>A: Identity and permitted scope
+    A->>R: Retrieve relevant context
+    R->>V: Similarity search with filters
+    V-->>R: Authorized source chunks
+    R-->>A: Context and source identifiers
+    A->>M: Prompt with bounded context
+    M-->>A: Generated response
+    A->>E: Record quality and operational metrics
+    A-->>U: Validated answer with citations
