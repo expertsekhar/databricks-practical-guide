@@ -97,7 +97,7 @@
 # MAGIC -- USING DELTA
 # MAGIC -- LOCATION 's3://<approved-bucket>/<approved-prefix>/customer_snapshot';
 
-# COMMAND ---------- ----------
+# COMMAND ----------
 
 # MAGIC %md
 # MAGIC ## 7. Inspect schemas and tables
