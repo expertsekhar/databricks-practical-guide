@@ -1,0 +1,43 @@
+flowchart LR
+    subgraph Sources[Event Sources]
+        K[Kafka Topics]
+        F[Cloud File Landing]
+        D[Delta Change Data Feed]
+    end
+
+    subgraph Ingestion[Streaming Ingestion]
+        R[Structured Streaming]
+        P[Parse and Validate]
+        Q[Quarantine Invalid Events]
+    end
+
+    subgraph Processing[Event Processing]
+        U[Deduplicate by Event ID]
+        W[Event-Time Windows and Watermarks]
+        J[Enrich and Join]
+    end
+
+    subgraph Lakehouse[Delta Lakehouse]
+        B[Bronze Events]
+        S[Silver Curated Events]
+        G[Gold Real-Time Aggregates]
+    end
+
+    subgraph Consumers[Consumers]
+        BI[Operational Dashboards]
+        A[Alerts and Applications]
+        X[Batch Reconciliation]
+    end
+
+    K --> R
+    F --> R
+    D --> R
+    R --> P
+    P --> Q
+    P --> B
+    B --> U --> S
+    S --> W --> J --> G
+    G --> BI
+    G --> A
+    Q --> X
+    X --> S
