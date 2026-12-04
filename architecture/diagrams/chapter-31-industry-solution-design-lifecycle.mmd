@@ -1,0 +1,10 @@
+flowchart LR
+  Problem["Industry business problem"] --> Discover["Process, users and value baseline"]
+  Discover --> Data["Source systems and domain data products"]
+  Data --> Govern["Privacy, security, quality and lineage"]
+  Govern --> Build["Ingest, transform and curate"]
+  Build --> Intelligence["BI, ML, GenAI or optimisation"]
+  Intelligence --> Workflow["Operational workflow and human review"]
+  Workflow --> Measure["Adoption, outcomes and unit economics"]
+  Measure --> Improve["Monitor, learn and improve"]
+  Improve --> Discover
