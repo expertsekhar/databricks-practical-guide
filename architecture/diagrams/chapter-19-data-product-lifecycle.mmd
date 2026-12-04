@@ -1,0 +1,13 @@
+flowchart TD
+    A[Business data product proposal] --> B[Owner and purpose]
+    B --> C[Classification and privacy review]
+    C --> D[Curated dataset and quality contract]
+    D --> E[Security and recipient approval]
+    E --> F[Publish share and catalogue listing]
+    F --> G[Recipient onboarding]
+    G --> H[Monitor freshness, quality and access]
+    H --> I{Renew, change or retire?}
+    I -->|Renew| H
+    I -->|Change| J[Version schema and notify recipients]
+    J --> H
+    I -->|Retire| K[Revoke access and close retention obligations]
