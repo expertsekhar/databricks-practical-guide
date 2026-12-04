@@ -1,0 +1,16 @@
+flowchart LR
+    A["Incoming batch"] --> B["Validate schema and keys"]
+    B --> C["Deduplicate source"]
+    C --> D["MERGE into Delta target"]
+    D --> E["New committed version"]
+    E --> F["History and quality checks"]
+    F --> G["Time Travel reads"]
+    E --> H["OPTIMIZE when justified"]
+    H --> I["VACUUM under retention policy"]
+
+    classDef ingest fill:#e8f1fb,stroke:#3973ac,color:#17324d
+    classDef process fill:#eaf5ec,stroke:#438a55,color:#183b22
+    classDef govern fill:#f5f0e6,stroke:#9a7b3f,color:#493719
+    class A,B,C ingest
+    class D,E,F,G process
+    class H,I govern
