@@ -1,0 +1,14 @@
+flowchart TD
+    A[GlobalMart Source Files] --> B[Auto Loader Ingestion]
+    B --> C[Bronze Streaming Table]
+    C --> D[Silver Validation and Expectations]
+    D --> E[Silver Curated Streaming Table]
+    E --> F[Gold Materialized View]
+    F --> G[BI and Analytics Consumers]
+    H[Pipeline Configuration and Identity] -. governs .-> B
+    H -. governs .-> C
+    H -. governs .-> D
+    H -. governs .-> F
+    I[Pipeline Event Log and Monitoring] -. observes .-> B
+    I -. observes .-> D
+    I -. observes .-> F
