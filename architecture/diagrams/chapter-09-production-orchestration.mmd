@@ -1,0 +1,40 @@
+flowchart LR
+    subgraph Control[Workflow Control Plane]
+        T[Schedule / Manual Trigger]
+        J[Databricks Workflow DAG]
+        P[Parameters and Task Values]
+        R[Retry, Timeout and Concurrency Policies]
+    end
+
+    subgraph Compute[Execution Plane]
+        B[Bronze Tasks]
+        S[Silver Tasks]
+        G[Gold Tasks]
+        Q[Quality Gate]
+    end
+
+    subgraph Data[Governed Lakehouse]
+        UC[Unity Catalog]
+        D[Delta Tables]
+        A[Audit and Checkpoint Data]
+    end
+
+    subgraph Ops[Operations]
+        M[Run History and Logs]
+        N[Failure and Duration Alerts]
+        O[On-call / Data Product Owner]
+    end
+
+    T --> J
+    P --> J
+    R --> J
+    J --> B --> S --> G --> Q
+    B --> D
+    S --> D
+    G --> D
+    Q --> UC
+    D --> UC
+    J --> M --> N --> O
+    B --> A
+    S --> A
+    G --> A
