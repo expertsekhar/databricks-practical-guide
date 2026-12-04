@@ -1,0 +1,15 @@
+flowchart TD
+    A[Train Candidate] --> B[Log Parameters Metrics Artifacts]
+    B --> C[Evaluate Quality and Business Impact]
+    C --> D{Meets Acceptance Criteria?}
+    D -->|No| E[Reject and Record Findings]
+    D -->|Yes| F[Register Version in Unity Catalog]
+    F --> G[Security and Governance Review]
+    G --> H{Approval Granted?}
+    H -->|No| E
+    H -->|Yes| I[Assign Deployment Alias]
+    I --> J[Deploy to Batch or Online Serving]
+    J --> K[Monitor Quality and Operations]
+    K --> L{Rollback Required?}
+    L -->|Yes| M[Repoint Alias to Prior Version]
+    L -->|No| N[Continue Monitoring]
