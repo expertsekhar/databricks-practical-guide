@@ -1,0 +1,11 @@
+flowchart TD
+    A[Schedule or Manual Trigger] --> B[Bronze Ingestion]
+    B --> C[Silver Validation and Cleansing]
+    C --> D[Gold Publishing]
+    D --> E[Quality Gate]
+    E --> F{Quality Passed?}
+    F -->|Yes| G[Success Notification]
+    F -->|No| H[Failure Alert and Investigation]
+    B -. retry policy .-> B
+    C -. retry policy .-> C
+    D -. retry policy .-> D
