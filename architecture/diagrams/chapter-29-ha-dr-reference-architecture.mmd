@@ -1,0 +1,46 @@
+flowchart TB
+  subgraph Primary["Primary region — active"]
+    PWS["Databricks workspace"]
+    PUC["Unity Catalog metastore"]
+    PDATA[("Managed and external Delta data")]
+    PJOBS["Jobs, pipelines and serving"]
+    PSRC["Operational source systems"]
+    PBI["BI and application consumers"]
+  end
+
+  subgraph Replication["Protection and replication"]
+    MDR["Managed DR where eligible"]
+    IaC["IaC and CI/CD asset deployment"]
+    CLOUD["Cloud-native storage replication / backup"]
+    SRCREP["Source-system replication and replay"]
+    IAM["Identity, secrets and network readiness"]
+  end
+
+  subgraph Secondary["Secondary region — standby"]
+    SWS["Secondary Databricks workspace"]
+    SUC["Regional Unity Catalog metastore"]
+    SDATA[("Replicated / recoverable data")]
+    SJOBS["Paused or standby workloads"]
+    SNET["Network, endpoints and integrations"]
+  end
+
+  subgraph Recovery["Controlled recovery"]
+    FENCE["Fence primary writes"]
+    PROMOTE["Promote secondary"]
+    TEST["Smoke tests and data reconciliation"]
+    SWITCH["Switch consumers and ingestion"]
+  end
+
+  PWS --> MDR --> SWS
+  PUC --> MDR --> SUC
+  PDATA --> CLOUD --> SDATA
+  PWS --> IaC --> SWS
+  PSRC --> SRCREP --> SNET
+  IAM --> SWS
+  IAM --> SNET
+  PJOBS --> SJOBS
+  PBI --> SWITCH
+  FENCE --> PROMOTE --> TEST --> SWITCH
+  SDATA --> TEST
+  SWS --> TEST
+  SNET --> TEST
