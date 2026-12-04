@@ -82,7 +82,7 @@ base_orders.createOrReplaceTempView("gm_ch05_dml_source")
 # MAGIC %sql
 # MAGIC SELECT * FROM gm_ch05_dml_orders ORDER BY order_id
 
-# COMMAND ---------- ----------
+# COMMAND ----------
 
 # MAGIC %md
 # MAGIC ## 5. MERGE for upserts
